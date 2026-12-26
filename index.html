@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英阅脚手架 ReadScaffold · 高中英语 Reading 数智化阅读支架</title>
+  <meta name="description" content="面向译林版高中英语必修一至必修三 Reading 课文的分层数智化阅读脚手架平台，支持师生自主登录、五阶支架、学习档案与教师工作台。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="navHome" type="button">
+        <span class="brand-mark">R<span>S</span></span>
+        <span class="brand-text"><strong>英阅脚手架</strong><small>ReadScaffold · 译林版必修一～三 Reading</small></span>
+      </button>
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-btn active" data-view="library" type="button">单元库</button>
+        <button class="nav-btn" data-view="archive" type="button">我的学习档案</button>
+        <button class="nav-btn" data-view="teacher" type="button">教师工作台</button>
+      </nav>
+      <div class="topbar-right" id="authArea"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>英阅脚手架 ReadScaffold</strong> · 基于最近发展区（ZPD）与支架式教学理论设计，服务《普通高中英语课程标准》英语学科核心素养落地。</p>
+      <p class="muted">覆盖译林版高中英语必修第一册～第三册共 12 个单元 Reading；课文标题、读前问题与精选词句依据教材整理，原文版权归原出版方所有，教师可在工作台导入自编文本。学习数据保存在当前浏览器本地。</p>
+    </div>
+  </footer>
+
+  <!-- 登录 / 注册弹窗 -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeAuth" type="button" aria-label="关闭">×</button>
+      <h2 id="authModalTitle">登录 / 注册</h2>
+      <p class="modal-sub">师生均可自行注册账号，无需管理员审批</p>
+      <div class="role-tabs" id="roleTabs">
+        <button type="button" class="role-tab active" data-role="student">我是学生</button>
+        <button type="button" class="role-tab" data-role="teacher">我是教师</button>
+      </div>
+      <form id="authForm">
+        <label>身份名称<input type="text" id="authName" placeholder="如：李华 / 王老师" required maxlength="24" /></label>
+        <label>班级 / 学校<input type="text" id="authGroup" placeholder="如：高一(3)班 / 南京某中学" required maxlength="32" /></label>
+        <label>登录账号<input type="text" id="authAccount" placeholder="3–20 位字母、数字或下划线" required minlength="3" maxlength="20" /></label>
+        <label>密码<input type="password" id="authPass" placeholder="至少 4 位" required minlength="4" /></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="authSubmit">注册并登录</button>
+          <button type="button" class="btn ghost" id="authSwitch">已有账号？直接登录</button>
+        </div>
+        <p class="form-msg" id="authMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="answers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
